@@ -1,0 +1,62 @@
+<?php
+
+// Function for Bubble Sort
+function bubbleSort($arr, $order) {
+    $n = count($arr);
+    $swaps = 0;
+
+    // Perform bubble sort
+    for ($i = 0; $i < $n - 1; $i++) {
+        for ($j = 0; $j < $n - 1 - $i; $j++) {
+            // Compare based on order
+            if (($order === "asc" && $arr[$j] > $arr[$j + 1]) || ($order === "desc" && $arr[$j] < $arr[$j + 1])) {
+                // Swap the elements
+                $temp = $arr[$j];
+                $arr[$j] = $arr[$j + 1];
+                $arr[$j + 1] = $temp;
+                $swaps++;
+            }
+        }
+    }
+
+    return [$arr, $swaps];
+}
+
+// HTML form for user input
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    $numbers = array_map('intval', explode(',', $_POST['numbers']));
+    $order = $_POST['order'];
+
+    // Call bubbleSort function to sort the array
+    list($sortedArray, $swapCount) = bubbleSort($numbers, $order);
+    
+    // Output the result
+    echo "Original Array: [" . implode(', ', $numbers) . "]<br>";
+    echo "Sorted (" . $order . "): [" . implode(', ', $sortedArray) . "]<br>";
+    echo "Total Swaps: " . $swapCount . "<br>";
+}
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bubble Sort</title>
+</head>
+<body>
+
+    <h2>Bubble Sort Array</h2>
+    <form method="POST">
+        <label for="numbers">Enter integers (comma-separated): </label><br>
+        <input type="text" id="numbers" name="numbers" required><br><br>
+
+        <label for="order">Select sort order: </label><br>
+        <input type="radio" id="asc" name="order" value="asc" checked> Ascending
+        <input type="radio" id="desc" name="order" value="desc"> Descending<br><br>
+
+        <input type="submit" value="Sort Array">
+    </form>
+
+</body>
+</html>
